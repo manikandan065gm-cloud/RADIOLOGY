@@ -1,0 +1,59 @@
+version: "3.9"
+
+# ============================================================
+# docker-compose.yml
+# Radiology AI Report Generation System
+# ============================================================
+
+services:
+  radiology-ai:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: radiology-ai:1.0.0
+    container_name: radiology_ai_system
+
+    # Ports
+    ports:
+      - "8000:8000"   # FastAPI backend + Swagger UI
+      - "7860:7860"   # Gradio frontend
+
+    # GPU support (requires nvidia-container-toolkit)
+    # Comment out if running CPU-only
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+    environment:
+      - VISION_MODEL_ID=Salesforce/blip2-opt-2.7b
+      - SLM_MODEL_ID=microsoft/phi-2
+      - LORA_ADAPTER_PATH=/app/models/slm_model/lora_adapter
+      - USE_4BIT=false
+      - GRADIO_PORT=7860
+      - BACKEND_URL=http://localhost:8000
+      - PYTHONUNBUFFERED=1
+
+    volumes:
+      # Persist downloaded model weights
+      - model_cache:/root/.cache/huggingface
+      # Mount local models directory (for LoRA adapters etc.)
+      - ./models:/app/models
+      # Output / report storage
+      - ./data:/app/data
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
+
+volumes:
+  model_cache:
+    driver: local

@@ -1,0 +1,12 @@
+[
+  {
+    "case": "Chest X-ray \u2014 Pneumonia",
+    "base_output": " bilateral infiltrates consistent with pneumonia. There is no evidence for consolidation or pleural effusion on plain films.\nIMPRESSIONS: Based on these findings, I suspect that this patient has community-acquired pneumonia (CAP).\nRECOMMENDATION: This patient should be started empirically on antibiotics for CAP until culture results become available.\n\"\"\"\n\n",
+    "finetuned_output": "N/A"
+  },
+  {
+    "case": "Pelvis X-ray \u2014 Post Hip Arthroplasty",
+    "base_output": " significant osteopenia in both hips with loss of cortical bone. There is also evidence for mild subchondral cyst formation at the distal femur. No fractures were noted on plain films or computed tomography (CT) scan.\nIMPRESSIONS: Based upon these findings, I recommend that you undergo further imaging studies to assess the extent of bony injury. A CT myelogram may be useful if there is concern about spinal cord compression from fracture fragments. In addition, an MRI should be considered as part of your evaluation since it can provide more detailed information regarding soft tissue injuries such as ligament tears.\nRECOMMENDATION: You should follow up with your primary care physician who will coordinate your overall management plan including any necessary surgical intervention. \n\n",
+    "finetuned_output": "N/A"
+  }
+]
